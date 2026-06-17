@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>박준경 | Portfolio Web App</title>
+
+<style>
+/* =========================
+   COLOR SYSTEM (30 COLORS)
+========================= */
+:root{
+  --bg:#05060a;
+  --bg2:#0b1020;
+  --neon:#00e5ff;
+  --neon2:#3b82f6;
+  --red:#ff3b3b;
+  --glass:rgba(255,255,255,0.08);
+  --glass2:rgba(255,255,255,0.12);
+  --text:#eaf2ff;
+
+  --c1:#00e5ff; --c2:#3b82f6; --c3:#6366f1; --c4:#8b5cf6; --c5:#a855f7;
+  --c6:#ec4899; --c7:#f43f5e; --c8:#ef4444; --c9:#f97316; --c10:#f59e0b;
+  --c11:#eab308; --c12:#84cc16; --c13:#22c55e; --c14:#10b981; --c15:#14b8a6;
+  --c16:#06b6d4; --c17:#0ea5e9; --c18:#0284c7; --c19:#2563eb; --c20:#1d4ed8;
+  --c21:#1e293b; --c22:#334155; --c23:#475569; --c24:#64748b; --c25:#94a3b8;
+  --c26:#cbd5e1; --c27:#e2e8f0; --c28:#f1f5f9; --c29:#ffffff; --c30:#000000;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background: radial-gradient(circle at top, #0b1020, #05060a);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* =========================
+   BACKGROUND EFFECT
+========================= */
+.bg-glow{
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle, var(--neon), transparent 60%);
+  filter:blur(120px);
+  top:-200px;
+  left:-200px;
+  animation:float 8s infinite alternate;
+}
+
+.bg-glow2{
+  position:fixed;
+  width:500px;
+  height:500px;
+  background:radial-gradient(circle, var(--red), transparent 60%);
+  filter:blur(140px);
+  bottom:-200px;
+  right:-200px;
+  animation:float2 10s infinite alternate;
+}
+
+@keyframes float{
+  from{transform:translate(0,0);}
+  to{transform:translate(100px,80px);}
+}
+@keyframes float2{
+  from{transform:translate(0,0);}
+  to{transform:translate(-120px,-100px);}
+}
+
+/* =========================
+   HERO
+========================= */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+}
+
+.hero h1{
+  font-size:4rem;
+  background:linear-gradient(90deg,var(--neon),var(--red));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  margin-top:20px;
+  font-size:1.2rem;
+  opacity:0.8;
+}
+
+.typing{
+  margin-top:15px;
+  font-size:1.1rem;
+  color:var(--neon);
+  min-height:30px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+section{
+  padding:80px 10%;
+}
+
+.section-title{
+  font-size:2rem;
+  margin-bottom:30px;
+}
+
+/* =========================
+   CARDS
+========================= */
+.card{
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;
+  padding:25px;
+  backdrop-filter:blur(10px);
+  transition:0.4s;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 0 30px rgba(0,229,255,0.3);
+}
+
+/* =========================
+   ABOUT
+========================= */
+.about-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+/* =========================
+   FAVORITES
+========================= */
+.fav-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+
+.fav{
+  text-align:center;
+  font-size:2rem;
+}
+
+/* =========================
+   DREAM
+========================= */
+.dream{
+  text-align:center;
+}
+
+.progress{
+  margin-top:20px;
+  height:10px;
+  background:#1e293b;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,var(--neon),var(--red));
+  animation:load 3s forwards;
+}
+
+@keyframes load{
+  to{width:90%;}
+}
+
+/* =========================
+   QUOTE
+========================= */
+.quote{
+  text-align:center;
+  font-size:1.5rem;
+  font-style:italic;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+  text-align:center;
+  padding:40px;
+  opacity:0.7;
+}
+
+/* =========================
+   SCROLL ANIMATION
+========================= */
+.hidden{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 0.8s ease;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:768px){
+  .hero h1{font-size:2.5rem;}
+  section{padding:60px 5%;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+<div class="bg-glow2"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>박준경</h1>
+  <p>해맑은 감성을 가진 미래형 포트폴리오</p>
+  <div class="typing" id="typing"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="hidden">
+  <div class="section-title">About Me</div>
+  <div class="about-grid">
+    <div class="card">👤 이름: 박준경</div>
+    <div class="card">🎧 취미: 음악 듣기</div>
+    <div class="card">😴 좋아하는 것: 잠자기</div>
+    <div class="card">💪 목표: 운동</div>
+    <div class="card">🌤 성격: 해맑다</div>
+    <div class="card">🚀 꿈: 성공</div>
+  </div>
+</section>
+
+<!-- FAVORITES -->
+<section class="hidden">
+  <div class="section-title">My Favorites</div>
+  <div class="fav-grid">
+    <div class="card fav">🎵 음악</div>
+    <div class="card fav">😴 잠</div>
+    <div class="card fav">🌿 풀밭</div>
+    <div class="card fav">🔥 네온</div>
+  </div>
+</section>
+
+<!-- DREAM -->
+<section class="hidden dream">
+  <div class="section-title">My Dream</div>
+  <div class="card">
+    운동을 시작하고 → 성장하고 → 결국 성공한다
+    <div class="progress"><div class="bar"></div></div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="hidden">
+  <div class="card quote">
+    “나는 해맑게 빛나며, 결국 나만의 성공을 만든다.”
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Made with AI & My Imagination
+</footer>
+
+<script>
+// =========================
+// TYPING EFFECT
+// =========================
+const texts = [
+  "나는 해맑은 사람이다 ☀️",
+  "음악을 들으며 생각한다 🎧",
+  "잠을 통해 회복한다 😴",
+  "운동으로 성장한다 💪",
+  "결국 성공으로 간다 🚀"
+];
+
+let i = 0;
+let j = 0;
+let current = "";
+let isDeleting = false;
+
+function type(){
+  current = texts[i];
+
+  if(isDeleting){
+    j--;
+  }else{
+    j++;
+  }
+
+  document.getElementById("typing").textContent = current.substring(0,j);
+
+  if(!isDeleting && j === current.length){
+    isDeleting = true;
+    setTimeout(type, 1000);
+    return;
+  }
+
+  if(isDeleting && j === 0){
+    isDeleting = false;
+    i = (i+1) % texts.length;
+  }
+
+  setTimeout(type, isDeleting ? 50 : 100);
+}
+
+type();
+
+// =========================
+// SCROLL REVEAL
+// =========================
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+document.querySelectorAll(".hidden").forEach(el=>{
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
